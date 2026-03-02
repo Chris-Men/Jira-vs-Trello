@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="es" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jira vs Trello</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script src="/_sdk/element_sdk.js"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        font-family: "Inter", sans-serif;
+      }
+      .font-heading {
+        font-family: "Space Grotesk", sans-serif;
+      }
+
+      .gradient-jira {
+        background: linear-gradient(135deg, #0052cc 0%, #0079bf 100%);
+      }
+
+      .gradient-trello {
+        background: linear-gradient(135deg, #0079bf 0%, #00a3e0 100%);
+      }
+
+      .gradient-vs {
+        background: linear-gradient(
+          90deg,
+          #0052cc 0%,
+          #50c878 50%,
+          #0079bf 100%
+        );
+      }
+
+      .card-hover {
+        transition: all 0.3s ease;
+      }
+      .card-hover:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .animate-in {
+        animation: fadeInUp 0.6s ease-out forwards;
+      }
+
+      .delay-1 {
+        animation-delay: 0.1s;
+      }
+      .delay-2 {
+        animation-delay: 0.2s;
+      }
+      .delay-3 {
+        animation-delay: 0.3s;
+      }
+
+      .nav-link {
+        transition: all 0.3s ease;
+      }
+      .nav-link:hover {
+        transform: translateY(-2px);
+      }
+
+      .comparison-table {
+        background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+      }
+
+      .vs-divider {
+        background: linear-gradient(180deg, transparent, #cbd5e1, transparent);
+      }
+    </style>
+    <style>
+      body {
+        box-sizing: border-box;
+      }
+    </style>
+    <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  </head>
+  <body class="h-full bg-slate-50">
+    <div id="app-wrapper" class="h-full w-full overflow-auto">
+      <!-- Navigation -->
+      <nav
+        class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm"
+      >
+        <div class="max-w-7xl mx-auto px-6 py-4">
+          <div class="flex items-center justify-between">
+            <div class="font-heading font-bold text-2xl text-slate-800">
+              <span class="text-blue-600">Jira</span>
+              <span class="text-slate-400">vs</span>
+              <span class="text-cyan-600">Trello</span>
+            </div>
+            <div class="flex items-center gap-6">
+              <a
+                href="#"
+                class="nav-link px-4 py-2 rounded-lg text-slate-700 font-medium hover:bg-slate-100"
+                >Comparativa</a
+              >
+              <a
+                href="jira.html"
+                target="_blank"
+                class="nav-link px-4 py-2 rounded-lg text-white bg-blue-600 hover:bg-blue-700"
+                >Jira</a
+              >
+              <a
+                href="trello.html"
+                target="_blank"
+                class="nav-link px-4 py-2 rounded-lg text-white bg-cyan-600 hover:bg-cyan-700"
+                >Trello</a
+              >
+              <a
+                href="aplicaciones.html"
+                class="nav-link px-4 py-2 rounded-lg text-slate-700 font-medium hover:bg-slate-100"
+                >Aplicaciones</a
+              >
+            </div>
+          </div>
+        </div>
+      </nav>
+      <!-- Hero Section -->
+      <header
+        class="gradient-vs text-white py-20 px-6 relative overflow-hidden"
+      >
+        <div class="max-w-6xl mx-auto relative z-10 text-center">
+          <h1
+            id="main-title"
+            class="font-heading text-6xl font-bold tracking-tight mb-6"
+          >
+            Jira vs Trello
+          </h1>
+          <p id="subtitle" class="text-2xl text-white/90 mb-8">
+            Comparativa completa de dos herramientas líderes en gestión de
+            proyectos
+          </p>
+          <p class="text-lg text-white/80 max-w-3xl mx-auto leading-relaxed">
+            Descubre las diferencias clave entre Jira y Trello para elegir la
+            herramienta perfecta según tus necesidades de gestión de proyectos y
+            equipo.
+          </p>
+        </div>
+      </header>
+      <!-- Main Content -->
+      <main class="max-w-7xl mx-auto px-6 py-16">
+        <!-- Description Section -->
+        <section class="mb-16 animate-in opacity-0 delay-1">
+          <div
+            class="bg-white rounded-3xl p-10 border border-slate-200 shadow-lg"
+          >
+            <h2 class="font-heading text-3xl font-bold text-slate-800 mb-6">
+              ¿Cuál elegir?
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div
+                class="card-hover bg-gradient-to-br from-blue-50 to-blue-100/50 rounded-2xl p-6 border border-blue-200"
+              >
+                <div class="flex items-center gap-3 mb-4">
+                  <svg
+                    width="40"
+                    height="40"
+                    viewbox="0 0 40 40"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <rect width="40" height="40" rx="8" fill="#0052CC" />
+                    <path
+                      d="M28 12H12L20 20L12 28H28L20 20L28 12Z"
+                      fill="white"
+                    />
+                  </svg>
+                  <h3 class="font-heading text-xl font-bold text-blue-900">
+                    Jira
+                  </h3>
+                </div>
+                <p class="text-slate-700 leading-relaxed">
+                  Ideal para equipos de desarrollo y proyectos complejos. Ofrece
+                  control granular, reportes avanzados y escalabilidad para
+                  organizaciones grandes. Perfecto si necesitas seguimiento
+                  detallado de bugs, sprints y métricas de rendimiento.
+                </p>
+              </div>
+              <div
+                class="card-hover bg-gradient-to-br from-cyan-50 to-cyan-100/50 rounded-2xl p-6 border border-cyan-200"
+              >
+                <div class="flex items-center gap-3 mb-4">
+                  <svg
+                    width="40"
+                    height="40"
+                    viewbox="0 0 40 40"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <rect width="40" height="40" rx="4" fill="#0079BF" />
+                    <rect x="4" y="4" width="12" height="12" fill="#1BA0D9" />
+                    <rect x="24" y="4" width="12" height="12" fill="#1BA0D9" />
+                    <rect x="4" y="24" width="12" height="12" fill="#1BA0D9" />
+                  </svg>
+                  <h3 class="font-heading text-xl font-bold text-cyan-900">
+                    Trello
+                  </h3>
+                </div>
+                <p class="text-slate-700 leading-relaxed">
+                  Perfecto para equipos pequeños, proyectos simples y casos de
+                  uso flexibles. Su interfaz visual y drag-and-drop facilita la
+                  adopción inmediata. Ideal si buscas simplicidad, colaboración
+                  visual y configuración rápida.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- Comparison Table -->
+        <section class="animate-in opacity-0 delay-2">
+          <h2
+            class="font-heading text-3xl font-bold text-slate-800 mb-8 text-center"
+          >
+            Comparativa Detallada
+          </h2>
+          <div
+            class="bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-lg"
+          >
+            <div class="comparison-table">
+              <!-- Header -->
+              <div class="grid grid-cols-3 gap-0">
+                <div
+                  class="p-6 border-b border-slate-300 font-heading font-bold text-slate-700"
+                >
+                  Aspecto
+                </div>
+                <div
+                  class="p-6 border-b border-r border-slate-300 font-heading font-bold text-blue-600 bg-blue-50"
+                >
+                  Jira
+                </div>
+                <div
+                  class="p-6 border-b border-slate-300 font-heading font-bold text-cyan-600 bg-cyan-50"
+                >
+                  Trello
+                </div>
+              </div>
+              <!-- Rows -->
+              <div class="grid grid-cols-3 gap-0 border-b border-slate-300">
+                <div class="p-6 font-semibold text-slate-800">
+                  Curva de aprendizaje
+                </div>
+                <div class="p-6 border-r border-slate-300 text-slate-700">
+                  Media a alta
+                </div>
+                <div class="p-6 text-slate-700">Muy baja</div>
+              </div>
+              <div class="grid grid-cols-3 gap-0 border-b border-slate-300">
+                <div class="p-6 font-semibold text-slate-800">
+                  Escalabilidad
+                </div>
+                <div class="p-6 border-r border-slate-300 text-slate-700">
+                  Excelente para grandes
+                </div>
+                <div class="p-6 text-slate-700">Buena para pequeños</div>
+              </div>
+              <div class="grid grid-cols-3 gap-0 border-b border-slate-300">
+                <div class="p-6 font-semibold text-slate-800">
+                  Reportes y métricas
+                </div>
+                <div class="p-6 border-r border-slate-300 text-slate-700">
+                  Muy completos
+                </div>
+                <div class="p-6 text-slate-700">Básicos</div>
+              </div>
+              <div class="grid grid-cols-3 gap-0 border-b border-slate-300">
+                <div class="p-6 font-semibold text-slate-800">
+                  Plan gratuito
+                </div>
+                <div class="p-6 border-r border-slate-300 text-slate-700">
+                  Limitado
+                </div>
+                <div class="p-6 text-slate-700">Funcional</div>
+              </div>
+              <div class="grid grid-cols-3 gap-0 border-b border-slate-300">
+                <div class="p-6 font-semibold text-slate-800">
+                  Campos personalizados
+                </div>
+                <div class="p-6 border-r border-slate-300 text-slate-700">
+                  Sí, muy avanzados
+                </div>
+                <div class="p-6 text-slate-700">Limitados</div>
+              </div>
+              <div class="grid grid-cols-3 gap-0 border-b border-slate-300">
+                <div class="p-6 font-semibold text-slate-800">
+                  Automatización
+                </div>
+                <div class="p-6 border-r border-slate-300 text-slate-700">
+                  Muy robusta
+                </div>
+                <div class="p-6 text-slate-700">Basic (Butler)</div>
+              </div>
+              <div class="grid grid-cols-3 gap-0 border-b border-slate-300">
+                <div class="p-6 font-semibold text-slate-800">
+                  Flujos de trabajo
+                </div>
+                <div class="p-6 border-r border-slate-300 text-slate-700">
+                  Kanban, Scrum, etc.
+                </div>
+                <div class="p-6 text-slate-700">Kanban visual</div>
+              </div>
+              <div class="grid grid-cols-3 gap-0">
+                <div class="p-6 font-semibold text-slate-800">Mejor para</div>
+                <div class="p-6 border-r border-slate-300 text-slate-700">
+                  Dev, equipos complejos
+                </div>
+                <div class="p-6 text-slate-700">Equipos pequeños</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+      <!-- Footer -->
+      <footer class="bg-slate-800 text-slate-400 py-8 px-6 mt-16">
+        <div class="max-w-7xl mx-auto text-center">
+          <p class="font-heading font-bold text-white mb-2">Jira vs Trello</p>
+          <p class="text-sm">
+            Elige la herramienta que mejor se adapte a tu equipo y flujo de
+            trabajo
+          </p>
+        </div>
+      </footer>
+    </div>
+    <script>
+      const defaultConfig = {
+        main_title: "Jira vs Trello",
+        subtitle:
+          "Comparativa completa de dos herramientas líderes en gestión de proyectos",
+      };
+
+      async function onConfigChange(config) {
+        const titleEl = document.getElementById("main-title");
+        const subtitleEl = document.getElementById("subtitle");
+
+        if (titleEl) {
+          titleEl.textContent = config.main_title || defaultConfig.main_title;
+        }
+
+        if (subtitleEl) {
+          subtitleEl.textContent = config.subtitle || defaultConfig.subtitle;
+        }
+      }
+
+      function mapToCapabilities(config) {
+        return {
+          recolorables: [],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined,
+        };
+      }
+
+      function mapToEditPanelValues(config) {
+        return new Map([
+          ["main_title", config.main_title || defaultConfig.main_title],
+          ["subtitle", config.subtitle || defaultConfig.subtitle],
+        ]);
+      }
+
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange,
+          mapToCapabilities,
+          mapToEditPanelValues,
+        });
+      }
+    </script>
+    <script>
+      (function () {
+        function c() {
+          var b = a.contentDocument || a.contentWindow.document;
+          if (b) {
+            var d = b.createElement("script");
+            d.innerHTML =
+              "window.__CF$cv$params={r:'9d5c0cf9770b3555',t:'MTc3MjQwODg4Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";
+            b.getElementsByTagName("head")[0].appendChild(d);
+          }
+        }
+        if (document.body) {
+          var a = document.createElement("iframe");
+          a.height = 1;
+          a.width = 1;
+          a.style.position = "absolute";
+          a.style.top = 0;
+          a.style.left = 0;
+          a.style.border = "none";
+          a.style.visibility = "hidden";
+          document.body.appendChild(a);
+          if ("loading" !== document.readyState) c();
+          else if (window.addEventListener)
+            document.addEventListener("DOMContentLoaded", c);
+          else {
+            var e = document.onreadystatechange || function () {};
+            document.onreadystatechange = function (b) {
+              e(b);
+              "loading" !== document.readyState &&
+                ((document.onreadystatechange = e), c());
+            };
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

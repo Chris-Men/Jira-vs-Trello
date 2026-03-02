@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="es" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aplicaciones de Uso - Jira y Trello</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script src="/_sdk/element_sdk.js"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        font-family: "Inter", sans-serif;
+      }
+      .font-heading {
+        font-family: "Space Grotesk", sans-serif;
+      }
+
+      .gradient-jira {
+        background: linear-gradient(135deg, #0052cc 0%, #0079bf 100%);
+      }
+
+      .gradient-trello {
+        background: linear-gradient(135deg, #0079bf 0%, #00a3e0 100%);
+      }
+
+      .gradient-vs {
+        background: linear-gradient(
+          90deg,
+          #0052cc 0%,
+          #50c878 50%,
+          #0079bf 100%
+        );
+      }
+
+      .card-hover {
+        transition: all 0.3s ease;
+      }
+      .card-hover:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .animate-in {
+        animation: fadeInUp 0.6s ease-out forwards;
+      }
+
+      .delay-1 {
+        animation-delay: 0.1s;
+      }
+      .delay-2 {
+        animation-delay: 0.2s;
+      }
+      .delay-3 {
+        animation-delay: 0.3s;
+      }
+
+      .nav-link {
+        transition: all 0.3s ease;
+      }
+      .nav-link:hover {
+        transform: translateY(-2px);
+      }
+
+      .comparison-table {
+        background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+      }
+
+      .vs-divider {
+        background: linear-gradient(180deg, transparent, #cbd5e1, transparent);
+      }
+    </style>
+    <style>
+      body {
+        box-sizing: border-box;
+      }
+    </style>
+    <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  </head>
+  <body class="h-full bg-slate-50">
+    <div id="app-wrapper" class="h-full w-full overflow-auto">
+      <!-- Navigation -->
+      <nav
+        class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm"
+      >
+        <div class="max-w-7xl mx-auto px-6 py-4">
+          <div class="flex items-center justify-between">
+            <div class="font-heading font-bold text-2xl text-slate-800">
+              <span class="text-blue-600">Aplicaciones</span>
+              <span class="text-slate-400">de</span>
+              <span class="text-cyan-600">Uso</span>
+            </div>
+            <div class="flex items-center gap-6">
+              <a
+                href="comparativa.html"
+                target="_blank"
+                class="nav-link px-4 py-2 rounded-lg text-slate-700 font-medium hover:bg-slate-100"
+                >Comparativa</a
+              >
+              <a
+                href="jira.html"
+                target="_blank"
+                class="nav-link px-4 py-2 rounded-lg text-white bg-blue-600 hover:bg-blue-700"
+                >Jira</a
+              >
+              <a
+                href="trello.html"
+                target="_blank"
+                class="nav-link px-4 py-2 rounded-lg text-white bg-cyan-600 hover:bg-cyan-700"
+                >Trello</a
+              >
+              <a
+                href="#"
+                class="nav-link px-4 py-2 rounded-lg text-slate-700 font-medium hover:bg-slate-100 font-bold"
+                >Aplicaciones</a
+              >
+            </div>
+          </div>
+        </div>
+      </nav>
+      <!-- Hero Section -->
+      <header
+        class="gradient-vs text-white py-20 px-6 relative overflow-hidden"
+      >
+        <div class="max-w-6xl mx-auto relative z-10 text-center">
+          <h1
+            id="main-title"
+            class="font-heading text-6xl font-bold tracking-tight mb-6"
+          >
+            Aplicaciones de Uso
+          </h1>
+          <p id="subtitle" class="text-2xl text-white/90 mb-8">
+            Casos reales de cómo Jira y Trello transforman la productividad
+          </p>
+          <p class="text-lg text-white/80 max-w-3xl mx-auto leading-relaxed">
+            Descubre cómo equipos de diferentes industrias utilizan estas
+            herramientas para optimizar sus flujos de trabajo y alcanzar sus
+            objetivos.
+          </p>
+        </div>
+      </header>
+      <!-- Main Content -->
+      <main class="max-w-7xl mx-auto px-6 py-16">
+        <!-- Jira Applications Section -->
+        <section class="mb-20 animate-in opacity-0 delay-1">
+          <div class="flex items-center gap-3 mb-10">
+            <svg
+              width="32"
+              height="32"
+              viewbox="0 0 40 40"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <rect width="40" height="40" rx="8" fill="#0052CC" />
+              <path d="M28 12H12L20 20L12 28H28L20 20L28 12Z" fill="white" />
+            </svg>
+            <h2 class="font-heading text-4xl font-bold text-slate-800">
+              Aplicaciones Jira
+            </h2>
+          </div>
+          <!-- Desarrollo de Software -->
+          <div
+            class="mb-8 card-hover bg-white rounded-2xl p-8 border border-slate-200 shadow-md hover:shadow-xl"
+          >
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-2 h-2 rounded-full bg-blue-600"></div>
+              <h3 class="font-heading text-2xl font-bold text-blue-900">
+                Desarrollo de Software
+              </h3>
+            </div>
+            <p class="text-slate-700 mb-4 leading-relaxed">
+              En un proyecto de desarrollo de una aplicación web o móvil, el
+              equipo necesita organizar funcionalidades, correcciones y mejoras
+              constantes.
+            </p>
+            <div class="bg-blue-50 rounded-xl p-4 mb-4 border border-blue-200">
+              <p class="font-semibold text-blue-900 mb-3">
+                Cómo se aplica Jira:
+              </p>
+              <ul class="space-y-2 text-slate-700">
+                <li class="flex gap-2">
+                  <span class="text-blue-600">→</span>
+                  <span
+                    ><strong>Épicas:</strong> Grandes funcionalidades (login,
+                    pagos, carrito, etc.)</span
+                  >
+                </li>
+                <li class="flex gap-2">
+                  <span class="text-blue-600">→</span>
+                  <span
+                    ><strong>Historias de usuario:</strong> Tareas pequeñas y
+                    específicas</span
+                  >
+                </li>
+                <li class="flex gap-2">
+                  <span class="text-blue-600">→</span>
+                  <span
+                    ><strong>Bugs:</strong> Errores detectados y
+                    priorizados</span
+                  >
+                </li>
+                <li class="flex gap-2">
+                  <span class="text-blue-600">→</span>
+                  <span
+                    ><strong>Sprints:</strong> Ciclos de 2 semanas con backlog,
+                    asignaciones y estimaciones</span
+                  >
+                </li>
+              </ul>
+            </div>
+            <div class="bg-green-50 rounded-xl p-4 border border-green-200">
+              <p class="font-semibold text-green-900 mb-2">✓ Resultado:</p>
+              <p class="text-slate-700">
+                El equipo visualiza claramente qué está pendiente, en progreso o
+                terminado, y puede medir su rendimiento con reportes como
+                burndown y velocity.
+              </p>
+              <p class="text-sm text-slate-600 mt-3">
+                <strong>Ideal para:</strong> Empresas tecnológicas, startups,
+                equipos DevOps.
+              </p>
+            </div>
+          </div>
+          <!-- Proyectos Académicos -->
+          <div
+            class="mb-8 card-hover bg-white rounded-2xl p-8 border border-slate-200 shadow-md hover:shadow-xl"
+          >
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-2 h-2 rounded-full bg-blue-600"></div>
+              <h3 class="font-heading text-2xl font-bold text-blue-900">
+                Proyectos Académicos
+              </h3>
+            </div>
+            <p class="text-slate-700 mb-4 leading-relaxed">
+              Cuando un grupo de estudiantes debe desarrollar un proyecto final
+              (software, investigación o campaña), suele haber problemas de
+              coordinación, fechas olvidadas o tareas duplicadas.
+            </p>
+            <div class="bg-blue-50 rounded-xl p-4 mb-4 border border-blue-200">
+              <p class="font-semibold text-blue-900 mb-3">
+                Cómo se aplica Jira:
+              </p>
+              <p class="text-slate-700 mb-3">
+                Se crea un tablero donde cada actividad es una tarea
+                (investigar, diseñar, programar, documentar) con responsables,
+                fechas límite y comentarios de avances.
+              </p>
+              <p class="text-slate-700 mb-2">Los estados son simples:</p>
+              <div class="flex gap-2 flex-wrap">
+                <span
+                  class="px-3 py-1 bg-red-100 text-red-800 rounded-lg text-sm font-medium"
+                  >To Do</span
+                >
+                <span class="text-slate-400">→</span>
+                <span
+                  class="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-lg text-sm font-medium"
+                  >En progreso</span
+                >
+                <span class="text-slate-400">→</span>
+                <span
+                  class="px-3 py-1 bg-green-100 text-green-800 rounded-lg text-sm font-medium"
+                  >Terminado</span
+                >
+              </div>
+            </div>
+            <div class="bg-green-50 rounded-xl p-4 border border-green-200">
+              <p class="font-semibold text-green-900 mb-2">✓ Resultado:</p>
+              <p class="text-slate-700">
+                Mayor organización, reparto justo del trabajo y seguimiento
+                claro del avance del proyecto.
+              </p>
+              <p class="text-sm text-slate-600 mt-3">
+                <strong>Ideal para:</strong> Trabajos en grupo, tesis, proyectos
+                colaborativos.
+              </p>
+            </div>
+          </div>
+          <!-- Gestión Empresarial -->
+          <div
+            class="card-hover bg-white rounded-2xl p-8 border border-slate-200 shadow-md hover:shadow-xl"
+          >
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-2 h-2 rounded-full bg-blue-600"></div>
+              <h3 class="font-heading text-2xl font-bold text-blue-900">
+                Gestión Empresarial
+              </h3>
+            </div>
+            <p class="text-slate-700 mb-4 leading-relaxed">
+              Jira no solo sirve para programadores. Muchas áreas lo usan para
+              gestionar solicitudes internas o campañas (Marketing, Soporte,
+              RRHH, Operaciones).
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+              <div class="bg-blue-50 rounded-xl p-4 border border-blue-200">
+                <p class="font-semibold text-blue-900 mb-2">
+                  📞 Soporte Técnico
+                </p>
+                <ul class="space-y-1 text-sm text-slate-700">
+                  <li>• Cada solicitud es un ticket</li>
+                  <li>• Asignado a un agente</li>
+                  <li>• Priorizado (Alta, Media, Baja)</li>
+                  <li>• Seguimiento hasta resolver</li>
+                </ul>
+              </div>
+              <div class="bg-blue-50 rounded-xl p-4 border border-blue-200">
+                <p class="font-semibold text-blue-900 mb-2">📢 Marketing</p>
+                <ul class="space-y-1 text-sm text-slate-700">
+                  <li>• Planificar campañas</li>
+                  <li>• Diseñar piezas gráficas</li>
+                  <li>• Revisiones y aprobaciones</li>
+                  <li>• Publicación de contenido</li>
+                </ul>
+              </div>
+            </div>
+            <div class="bg-green-50 rounded-xl p-4 border border-green-200">
+              <p class="font-semibold text-green-900 mb-2">✓ Resultado:</p>
+              <p class="text-slate-700">
+                Mejor control del flujo de trabajo, menos tareas olvidadas y
+                tiempos de respuesta más rápidos.
+              </p>
+              <p class="text-sm text-slate-600 mt-3">
+                <strong>Ideal para:</strong> Mesas de ayuda, RRHH, marketing,
+                operaciones.
+              </p>
+            </div>
+          </div>
+        </section>
+        <!-- Divider -->
+        <div class="my-16 flex items-center gap-4">
+          <div
+            class="flex-1 h-px bg-gradient-to-r from-transparent via-slate-300 to-transparent"
+          ></div>
+          <span
+            class="px-4 py-2 bg-slate-100 rounded-lg text-slate-600 font-heading font-semibold"
+            >VS</span
+          >
+          <div
+            class="flex-1 h-px bg-gradient-to-r from-transparent via-slate-300 to-transparent"
+          ></div>
+        </div>
+        <!-- Trello Applications Section -->
+        <section class="animate-in opacity-0 delay-2">
+          <div class="flex items-center gap-3 mb-10">
+            <svg
+              width="32"
+              height="32"
+              viewbox="0 0 40 40"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <rect width="40" height="40" rx="4" fill="#0079BF" />
+              <rect x="4" y="4" width="12" height="12" fill="#1BA0D9" />
+              <rect x="24" y="4" width="12" height="12" fill="#1BA0D9" />
+              <rect x="4" y="24" width="12" height="12" fill="#1BA0D9" />
+            </svg>
+            <h2 class="font-heading text-4xl font-bold text-slate-800">
+              Aplicaciones Trello
+            </h2>
+          </div>
+          <!-- Marketing y Gestión de Contenido -->
+          <div
+            class="mb-8 card-hover bg-white rounded-2xl p-8 border border-slate-200 shadow-md hover:shadow-xl"
+          >
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-2 h-2 rounded-full bg-cyan-600"></div>
+              <h3 class="font-heading text-2xl font-bold text-cyan-900">
+                Marketing y Gestión de Contenido
+              </h3>
+            </div>
+            <p class="text-slate-700 mb-4 leading-relaxed">
+              Los equipos de marketing utilizan Trello para planificar campañas
+              y calendarios editoriales de forma visual y colaborativa.
+            </p>
+            <div class="bg-cyan-50 rounded-xl p-4 mb-4 border border-cyan-200">
+              <p class="font-semibold text-cyan-900 mb-3">Estructura típica:</p>
+              <div class="space-y-2">
+                <div class="flex gap-2 items-center">
+                  <span
+                    class="px-3 py-1 bg-purple-100 text-purple-800 rounded-lg text-sm font-medium"
+                    >Ideas</span
+                  >
+                  <span class="text-slate-400">→</span>
+                  <span
+                    class="px-3 py-1 bg-indigo-100 text-indigo-800 rounded-lg text-sm font-medium"
+                    >En diseño</span
+                  >
+                  <span class="text-slate-400">→</span>
+                  <span
+                    class="px-3 py-1 bg-orange-100 text-orange-800 rounded-lg text-sm font-medium"
+                    >En revisión</span
+                  >
+                  <span class="text-slate-400">→</span>
+                  <span
+                    class="px-3 py-1 bg-green-100 text-green-800 rounded-lg text-sm font-medium"
+                    >Publicado</span
+                  >
+                </div>
+              </div>
+              <p class="text-slate-700 mt-3 text-sm">
+                Cada tarjeta contiene información de una publicación o pieza
+                publicitaria, con archivos adjuntos, copys y fechas de
+                lanzamiento.
+              </p>
+            </div>
+            <div class="bg-green-50 rounded-xl p-4 border border-green-200">
+              <p class="font-semibold text-green-900 mb-2">✓ Resultado:</p>
+              <p class="text-slate-700">
+                Diseñadores, redactores y community managers coordinan su
+                trabajo sin perder tareas ni repetir esfuerzos, manteniendo un
+                flujo claro de producción.
+              </p>
+              <p class="text-sm text-slate-600 mt-3">
+                <strong>Ideal para:</strong> Equipos de marketing, agencias de
+                contenido.
+              </p>
+            </div>
+          </div>
+          <!-- Gestión Personal -->
+          <div
+            class="mb-8 card-hover bg-white rounded-2xl p-8 border border-slate-200 shadow-md hover:shadow-xl"
+          >
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-2 h-2 rounded-full bg-cyan-600"></div>
+              <h3 class="font-heading text-2xl font-bold text-cyan-900">
+                Gestión Personal y Productividad
+              </h3>
+            </div>
+            <p class="text-slate-700 mb-4 leading-relaxed">
+              A nivel personal, Trello funciona como una agenda visual para
+              organizar metas, pendientes y proyectos personales.
+            </p>
+            <div class="bg-cyan-50 rounded-xl p-4 mb-4 border border-cyan-200">
+              <p class="font-semibold text-cyan-900 mb-3">Cómo funciona:</p>
+              <p class="text-slate-700 mb-3">
+                Una persona organiza sus actividades mediante listas como:
+              </p>
+              <div class="flex gap-2 flex-wrap mb-3">
+                <span
+                  class="px-3 py-1 bg-red-100 text-red-800 rounded-lg text-sm font-medium"
+                  >Por hacer</span
+                >
+                <span
+                  class="px-3 py-1 bg-blue-100 text-blue-800 rounded-lg text-sm font-medium"
+                  >Esta semana</span
+                >
+                <span
+                  class="px-3 py-1 bg-green-100 text-green-800 rounded-lg text-sm font-medium"
+                  >Completado</span
+                >
+              </div>
+              <p class="text-slate-700 text-sm">
+                Las tarjetas permiten agregar recordatorios, subtareas y notas
+                personalizadas.
+              </p>
+            </div>
+            <div class="bg-green-50 rounded-xl p-4 border border-green-200">
+              <p class="font-semibold text-green-900 mb-2">✓ Resultado:</p>
+              <p class="text-slate-700">
+                Mejora la organización personal, reduce el estrés al tener todas
+                las actividades visibles en un solo lugar.
+              </p>
+              <p class="text-sm text-slate-600 mt-3">
+                <strong>Ideal para:</strong> Personas autónomas, gestión
+                personal, metas semanales.
+              </p>
+            </div>
+          </div>
+          <!-- Startups y Equipos Pequeños -->
+          <div
+            class="card-hover bg-white rounded-2xl p-8 border border-slate-200 shadow-md hover:shadow-xl"
+          >
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-2 h-2 rounded-full bg-cyan-600"></div>
+              <h3 class="font-heading text-2xl font-bold text-cyan-900">
+                Startups y Equipos Pequeños
+              </h3>
+            </div>
+            <p class="text-slate-700 mb-4 leading-relaxed">
+              Las startups que necesitan rapidez y agilidad utilizan Trello para
+              coordinar tareas sin procesos complejos.
+            </p>
+            <div class="bg-cyan-50 rounded-xl p-4 mb-4 border border-cyan-200">
+              <p class="font-semibold text-cyan-900 mb-3">Tableros comunes:</p>
+              <ul class="space-y-2 text-slate-700">
+                <li class="flex gap-2">
+                  <span class="text-cyan-600">→</span>
+                  <span
+                    ><strong>Desarrollo de producto:</strong> Rastrear avance de
+                    features</span
+                  >
+                </li>
+                <li class="flex gap-2">
+                  <span class="text-cyan-600">→</span>
+                  <span
+                    ><strong>Soporte a clientes:</strong> Gestionar tickets y
+                    consultas</span
+                  >
+                </li>
+                <li class="flex gap-2">
+                  <span class="text-cyan-600">→</span>
+                  <span
+                    ><strong>Planificación estratégica:</strong> Roadmap y
+                    objetivos</span
+                  >
+                </li>
+              </ul>
+            </div>
+            <div class="bg-green-50 rounded-xl p-4 border border-green-200">
+              <p class="font-semibold text-green-900 mb-2">✓ Resultado:</p>
+              <p class="text-slate-700">
+                Cada miembro mueve sus tareas conforme avanza el trabajo. Ver el
+                estado general del proyecto en segundos favorece agilidad,
+                comunicación y toma de decisiones rápidas sin herramientas
+                pesadas.
+              </p>
+              <p class="text-sm text-slate-600 mt-3">
+                <strong>Ideal para:</strong> Startups, equipos pequeños,
+                proyectos ágiles.
+              </p>
+            </div>
+          </div>
+        </section>
+      </main>
+      <!-- Footer -->
+      <footer class="bg-slate-800 text-slate-400 py-8 px-6 mt-16">
+        <div class="max-w-7xl mx-auto text-center">
+          <p class="font-heading font-bold text-white mb-2">Jira vs Trello</p>
+          <p class="text-sm">
+            Elige la herramienta que mejor se adapte a tu equipo y flujo de
+            trabajo
+          </p>
+        </div>
+      </footer>
+    </div>
+    <script>
+      const defaultConfig = {
+        main_title: "Aplicaciones de Uso",
+        subtitle:
+          "Casos reales de cómo Jira y Trello transforman la productividad",
+      };
+
+      async function onConfigChange(config) {
+        const titleEl = document.getElementById("main-title");
+        const subtitleEl = document.getElementById("subtitle");
+
+        if (titleEl) {
+          titleEl.textContent = config.main_title || defaultConfig.main_title;
+        }
+
+        if (subtitleEl) {
+          subtitleEl.textContent = config.subtitle || defaultConfig.subtitle;
+        }
+      }
+
+      function mapToCapabilities(config) {
+        return {
+          recolorables: [],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined,
+        };
+      }
+
+      function mapToEditPanelValues(config) {
+        return new Map([
+          ["main_title", config.main_title || defaultConfig.main_title],
+          ["subtitle", config.subtitle || defaultConfig.subtitle],
+        ]);
+      }
+
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange,
+          mapToCapabilities,
+          mapToEditPanelValues,
+        });
+      }
+    </script>
+    <script>
+      (function () {
+        function c() {
+          var b = a.contentDocument || a.contentWindow.document;
+          if (b) {
+            var d = b.createElement("script");
+            d.innerHTML =
+              "window.__CF$cv$params={r:'9d5c471d74d0bf8b',t:'MTc3MjQxMTI2OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";
+            b.getElementsByTagName("head")[0].appendChild(d);
+          }
+        }
+        if (document.body) {
+          var a = document.createElement("iframe");
+          a.height = 1;
+          a.width = 1;
+          a.style.position = "absolute";
+          a.style.top = 0;
+          a.style.left = 0;
+          a.style.border = "none";
+          a.style.visibility = "hidden";
+          document.body.appendChild(a);
+          if ("loading" !== document.readyState) c();
+          else if (window.addEventListener)
+            document.addEventListener("DOMContentLoaded", c);
+          else {
+            var e = document.onreadystatechange || function () {};
+            document.onreadystatechange = function (b) {
+              e(b);
+              "loading" !== document.readyState &&
+                ((document.onreadystatechange = e), c());
+            };
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>
